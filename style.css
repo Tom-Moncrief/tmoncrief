@@ -142,8 +142,8 @@ header nav {
 }
 
 .profile-photo {
-  width: 160px;
-  height: 160px;
+  width: 220px;
+  height: 220px;
   object-fit: cover;
   border-radius: 50%;
   flex-shrink: 0;
@@ -152,6 +152,11 @@ header nav {
 @media (max-width: 600px) {
   .about-content {
     flex-direction: column;
+  }
+
+  .profile-photo {
+    width: 180px;
+    height: 180px;
   }
 }
 
@@ -162,6 +167,7 @@ header nav {
 
 .project-filters {
   display: flex;
+  justify-content: center;
   gap: 0.75rem;
   margin-bottom: 1rem;
 }
@@ -191,6 +197,34 @@ header nav {
   position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-tile {
+    animation: project-tile-fade-in 1.25s ease-in-out both;
+  }
+
+  .project-tile:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .project-tile:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .project-tile:nth-child(4) {
+    animation-delay: 0.45s;
+  }
+}
+
+@keyframes project-tile-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .project-tile a {
