@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tom Moncrief — Geospatial Data Scientist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Tom Moncrief</h1>
+    <p>Geospatial Data Scientist</p>
+
+    <nav aria-label="Main navigation">
+      <a href="https://www.bristol.ac.uk/people/person/Tom-Moncrief-137529e6-656a-42b2-8e22-8bcad0710855/">UoB PAGE</a>
+      <a href="#research">Publications</a>
+    </nav>
+    
+    <div class="header-icons">
+      <a href="https://github.com/Tom-Moncrief" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 19c-5 1.5-5-2.5-7-3"></path>
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.3c3.3-.4 6-1.6 6-7A5.4 5.4 0 0 0 18.5 4 5 5 0 0 0 18.4 0S17.2-.4 15 1.5a13.4 13.4 0 0 0-6 0C6.8-.4 5.6 0 5.6 0A5 5 0 0 0 5.5 4 5.4 5.4 0 0 0 4 7.7c0 5.4 2.7 6.6 6 7A4.8 4.8 0 0 0 9 18v4"></path>
+        </svg>
+      </a>
+
+      <a href="mailto:thomas.moncrief@bristol.ac.uk" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m3 7 9 6 9-6"></path>
+        </svg>
+      </a>
+
+      <a href="https://www.linkedin.com/in/thomas-moncrief/" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+          <rect x="2" y="9" width="4" height="12"></rect>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+
+      <div class="about-content">
+        <img class="profile-photo" src="images/tom.jpeg" alt="Tom Moncrief">
+
+        <div>
+          <p>
+            My name is Tom Moncrief. I'm a senior research associate in the
+            School of Geographical Sciences at the University of Bristol. I achieved
+            my MScR at the Cabot Institute for the Environment and am now
+            pursuing a PhD in environmental data science.
+          </p>
+          <p>
+            I love implementing new methodologies and data sources to investigate
+            interesting questions. Here are some of the projects I've worked on
+            over the years.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Projects</h2>
+
+      <div class="project-filters" aria-label="Filter projects">
+        <button type="button" class="active" data-filter="research" aria-pressed="true">Research</button>
+      <button type="button" class="active" data-filter="side-quests" aria-pressed="false">Side Quests</button>
+      <button type="button" class="active" data-filter="diy" aria-pressed="false">DIY</button>
+    </div>
+    <div id="project-list" class="project-grid">
+    <article class="project-tile" data-category="research">
+    <a>
+      <img src="images/projects/Global_maps.png" alt="Global Forest Structure Prediction">
+      <div class="tile-caption">
+        <p>RESEARCH · 2026</p>
+        <h3>Global Forest Structure Prediction</h3>
+        <p class="tile-description">
+          Using Google Deepmind's AlphaEarth embeddings to predict global forest structure and degradation at a global scale.
+        </p>
+      </div>
+    </a>
+    </article>
+    <article class="project-tile" data-category="side-quests">
+    <a href="mongol_rally.html">
+      <img src="images/projects/Mongol_rally.jpeg" alt="Mongol Rally 2026">
+      <div class="tile-caption">
+        <p>Side Quest · 2026</p>
+        <h3>Mongol Rally 2026</h3>
+        <p class="tile-description">
+          Drove across half the world in a 2003 Daihatsu Charade with Tom and Ted; crossing 23 countries, 2 continents, and 1 desert.
+        </p>
+      </div>
+    </a>
+    </article>
+    </div>
+    </section>
+  </main>
+  <script>
+      const filterButtons = document.querySelectorAll(".project-filters button");
+      const projects = document.querySelectorAll(".project-tile");
+
+      function showCategory(category) {
+        filterButtons.forEach((button) => {
+          const selected = button.dataset.filter === category;
+          button.classList.toggle("active", selected);
+          button.setAttribute("aria-pressed", selected);
+        });
+
+        projects.forEach((project) => {
+          project.hidden = project.dataset.category !== category;
+        });
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          showCategory(button.dataset.filter);
+        });
+      });
+
+      showCategory("research");
+  </script>
+  
+  
+</body>
+</html>
